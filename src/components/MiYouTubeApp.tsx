@@ -61,9 +61,10 @@ function formatViews(views: number): string {
   return `${formatNumber(views)} vistas`;
 }
 
-function formatRelativeDate(dateStr: string): string {
+function formatRelativeDate(dateStr: string, fallbackText?: string): string {
+  if (!dateStr) return fallbackText || "Reciente";
   const date = new Date(dateStr);
-  if (isNaN(date.getTime())) return "";
+  if (isNaN(date.getTime())) return fallbackText || "Reciente";
   const diffMs = Date.now() - date.getTime();
   const mins = Math.floor(diffMs / 60000);
   if (mins < 1) return "ahora mismo";
