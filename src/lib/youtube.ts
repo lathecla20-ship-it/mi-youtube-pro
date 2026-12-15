@@ -197,6 +197,49 @@ function collectInnerTubeVideos(
     return;
   }
 
+  // Modern lockupViewModel (used on newer YouTube channels like Matiascyt IALab)
+  if (node.lockupViewModel && node.lockupViewModel.contentId) {
+    const l = node.lockupViewModel;
+    const id = l.contentId as string;
+    if (/^[a-zA-Z0-9_-]{11}$/.test(id) && !out.has(id)) {
+      const meta = l?.metadata?.lockupMetadataViewModel;
+      const title = extractText(meta?.title) || "Video sin título";
+      const rows = meta?.metadata?.contentMetadataViewModel?.metadataRows || [];
+      const parts: string[] = [];
+      for (const row of rows) {
+        for (const p of row?.metadataParts || []) {
+          const t = extractText(p?.text);
+          if (t) parts.push(t);
+        }
+      }
+      const viewsText = parts.find((p) => /vista|view/i.test(p)) || "";
+      const publishedText = parts.find((p) => /hace|ago|vivo|live/i.test(p)) || "";
+      const isLive = /en vivo|watching now/i.test(viewsText + " " + publishedText);
+
+      out.set(id, {
+        id,
+        title,
+        description: "",
+        publishedAt: "",
+        publishedText: publishedText || (isLive ? "En vivo ahora" : ""),
+        updatedAt: new Date().toISOString(),
+        thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        url: forceShort
+          ? `https://www.youtube.com/shorts/${id}`
+          : `https://www.youtube.com/watch?v=${id}`,
+        views: parseViewsFromText(viewsText),
+        viewsText,
+        likes: 0,
+        isShort: forceShort || /#shorts?\b/i.test(title),
+        isLive,
+        channelId: channel.id,
+        channelSlug: channel.slug,
+        channelName: channel.name,
+      });
+    }
+    return;
+  }
+
   // Legacy reelItemRenderer (Shorts)
   if (node.reelItemRenderer && node.reelItemRenderer.videoId) {
     const r = node.reelItemRenderer;
