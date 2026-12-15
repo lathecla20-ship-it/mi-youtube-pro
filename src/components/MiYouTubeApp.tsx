@@ -56,7 +56,7 @@ function YouTubeLogo() {
       </div>
       <div className="flex items-baseline gap-1.5">
         <span className="text-[19px] font-bold tracking-tight text-white">
-          Mi YouTube
+          MI YUTU
         </span>
         <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-gradient-to-r from-red-600/90 to-violet-600/90 text-white shadow-sm">
           PRO

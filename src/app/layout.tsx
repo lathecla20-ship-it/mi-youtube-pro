@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mi YouTube PRO — Matiascyt Finanzas & IALab",
+  title: "MI YUTU PRO — Matiascyt Finanzas & IALab",
   description:
-    "Tu propio YouTube Pro exclusivo con sincronización en tiempo real de Matiascyt Finanzas y Matiascyt IALab.",
+    "Tu propio MI YUTU exclusivo con sincronización en tiempo real de Matiascyt Finanzas y Matiascyt IALab.",
 };
 
 export default function RootLayout({
